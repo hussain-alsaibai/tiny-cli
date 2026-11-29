@@ -221,3 +221,32 @@ class TestRenderedString:
         lines = [ln for ln in str(t).splitlines() if "1" in ln]
         # The narrow row must be wider than its content: leading spaces.
         assert any(ln.startswith("  1") or "   1" in ln for ln in lines)
+
+
+# ---------- "empty is last" is a position, and positions survive reverse ----------
+#
+# The 1.3.4 sort key bucketed empty cells to the end, and reverse=True reverses
+# key order -- so a descending sort put them first. The rule is a POSITION, not
+# a value, and the only assertion that sees the difference is one per direction.
+
+
+def _sorted_names(reverse):
+    t = tc.Table(["name", "size"], theme="markdown")
+    for name, size in [("b", "20"), ("a", ""), ("c", "5"), ("d", "100")]:
+        t.add_row(name, size)
+    t.sort_by("size", reverse=reverse)
+    return [row[0] for row in t.rows]
+
+
+def test_empty_cells_are_last_when_ascending():
+    assert _sorted_names(reverse=False) == ["c", "b", "d", "a"]
+
+
+def test_empty_cells_are_last_when_descending():
+    """The direction the 1.3.4 test never covered."""
+    assert _sorted_names(reverse=True) == ["d", "b", "c", "a"]
+
+
+def test_numeric_column_sorts_by_value_not_text():
+    """"100" < "20" as text; in a numeric column it must not be."""
+    assert _sorted_names(reverse=False)[:3] == ["c", "b", "d"]

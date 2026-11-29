@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](tiny_cli.py)
 [![CI](https://github.com/hussain-alsaibai/tiny-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/hussain-alsaibai/tiny-cli/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-1.3.5-blue)](https://github.com/hussain-alsaibai/tiny-cli)
+[![Version](https://img.shields.io/badge/version-1.3.6-blue)](https://github.com/hussain-alsaibai/tiny-cli)
 
 > Zero-dependency CLI builder for Python. Decorators, color, prompts, JSON output, tree rendering, auto-env — argparse without the bloat, built for AI agents and scripts.
 
@@ -205,6 +205,25 @@ Output (theme=`markdown`):
 | tiny-cli  | 8 KB  |
 ```
 
+`sort_by` is **directional-stable**: empty cells stay last whether you sort
+ascending or descending. That is not what a plain `sorted(key=...)` with a
+`reverse=True` gives you — reversing a key that buckets empties to the end puts
+them first — so "empty is last" is pinned after the ordering rather than
+expressed as a sort key.
+
+Sorting is also by **value, not by text**: `"5"`, `"20"`, `"100"` order as
+5, 20, 100 in a numeric column, and a cell that does not parse as a number is
+compared as text. A column of mixed kinds is a documentation bug in your
+data — the table does not guess which side wins.
+
+```
+ascending                        descending
+| c    | 5    |                 | d    | 100  |
+| b    | 20   |                 | b    | 20   |
+| d    | 100  |                 | c    | 5    |
+| a    |      |  <- still last  | a    |      |  <- still last
+```
+
 Themes:
 
 - `"box"` — Unicode box-drawing (`┌ ┐ │ ─`)
@@ -297,7 +316,7 @@ Stdlib-only - no `shellingham` or process introspection.
 | `style.red/green/blue/bold/...` | ANSI color helpers |
 | `Table(headers, theme="box")` | Themed table renderer |
 | `Table.filter_cols(*names)` | Keep only named columns |
-| `Table.sort_by(col, reverse=...)` | Sort rows by a column |
+| `Table.sort_by(col, reverse=...)` | Sort rows by a column; empty cells stay last in both directions |
 | `Tree(root_label="")` | ASCII tree renderer |
 | `Tree.add(path, type)` | Add a `"file"\|"dir"\|"link"` node |
 | `Tree.set_ascii(True)` | Force ASCII glyphs |

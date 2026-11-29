@@ -48,7 +48,7 @@ from typing import (
     get_type_hints,
 )
 
-__version__ = "1.3.5"
+__version__ = "1.3.6"
 
 # Exit code constants (POSIX-friendly + signal-derived)
 OK = 0

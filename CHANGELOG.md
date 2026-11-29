@@ -102,6 +102,36 @@ empty-last, and the rendered string for all three themes.
   unannotated"), an explicit `type=str` must beat a `int` annotation, and the
   `bool` flag branch must not regress.
 
+## [1.3.6] — 2026-11-29
+
+### Tests and docs — "empty is last" is asserted in both directions
+
+1.3.5 fixed a descending sort that put empty cells first. The shipped test for
+it covered one direction, and the vocabulary in the docs was direction-blind:
+`sort_by(col, reverse=...)` "sorts by a column" says nothing about where empty
+cells go, so the natural reading of `reverse=True` is "the exact opposite
+order" — which is the bug.
+
+Nothing in the code changes in this release. What changes is that the rule is
+now written down and pinned:
+
+```python
+def test_empty_cells_are_last_when_ascending():
+    assert _sorted_names(reverse=False) == ["c", "b", "d", "a"]
+
+def test_empty_cells_are_last_when_descending():
+    """The direction the 1.3.4 test never covered."""
+    assert _sorted_names(reverse=True) == ["d", "b", "c", "a"]
+```
+
+A rule expressed as a **position** ("last") and a rule expressed as a **value**
+survive `reverse` differently, and only one of them survives at all. If the
+predicate mentions a position, write the assertion once per direction.
+
+README gains the same table for both directions, plus the sorting contract
+happens by value not text (`5`, `20`, `100`), with non-numeric cells compared
+as text.
+
 ## [1.3.2] — 2026-11-17
 
 ### Fixed

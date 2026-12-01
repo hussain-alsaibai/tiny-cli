@@ -2,6 +2,33 @@
 
 All notable changes to tiny-cli are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Docs — the repository is not the package, and now both say so
+
+`pip install` of a built `tiny-cli` installs `tiny_cli.py` and `completion.py`.
+The README documented neither the test setup nor why the wheel carries no
+tests, so the two honest installs (library vs. this repository's suite) looked
+like one install that was broken. `NATIVE_MODULES.md` names both, and the
+README links it. No runtime change.
+
+### Tests — the published surface is asserted, and the assertion can fail
+
+`test_published_surface.py` builds the wheel with `uv build` and asserts it
+ships the library and not the suite; it scans README/llms/CHANGELOG for prose
+that instructs `pip install tiny-cli`, which resolves to another project. The
+first draft of both cases was green for the wrong reason and was fixed by
+watching them fail:
+
+1. The wheel case shelled out to `python -m pip wheel`; neither interpreter on
+   the build box has pip, so it failed on a missing tool, not on a claim. It
+   now uses `uv build --wheel` and skips loudly if uv is absent.
+2. The prose case flagged the two sentences that *warn against* the install.
+   A check that reports the fix punishes the fix. Polarity is now part of the
+   predicate, and `test_the_prohibition_rule_is_narrow_not_merely_green` feeds
+   it a real instruction (bare and fenced) that must be flagged, plus today's
+   two warnings that must not.
+
 ## [1.3.5] — 2026-11-28
 
 ### Fixed — a descending numeric sort put the empty cells first

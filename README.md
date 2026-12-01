@@ -26,6 +26,18 @@ instead. The GitHub URL above is the correct install for this project. -->
 
 **tiny-cli** is a single file, zero deps, gives you the 90% case: commands, options, color, prompts, JSON mode, tree rendering, `.env` loading, themed tables.
 
+Running this repository's own tests needs a clone and one extra package —
+`pytest` is not a dependency of the library and is not shipped in the wheel:
+
+```bash
+git clone https://github.com/hussain-alsaibai/tiny-cli.git && cd tiny-cli
+python -m venv .venv && . .venv/bin/activate && pip install pytest
+python -m pytest -q
+```
+
+Why the wheel ships `tiny_cli.py` and `completion.py` and nothing else:
+[NATIVE_MODULES.md](NATIVE_MODULES.md).
+
 ## What's new in v1.1.0
 
 | Feature | Description |

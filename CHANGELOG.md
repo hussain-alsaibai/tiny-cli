@@ -16,7 +16,7 @@ README links it. No runtime change.
 
 `test_published_surface.py` builds the wheel with `uv build` and asserts it
 ships the library and not the suite; it scans README/llms/CHANGELOG for prose
-that instructs `pip install tiny-cli`, which resolves to another project. The
+that tells a reader to install the PyPI name, which resolves to another project. The
 first draft of both cases was green for the wrong reason and was fixed by
 watching them fail:
 

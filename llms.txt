@@ -59,7 +59,7 @@ is set).
 - `err(text, *, color=True)` — stderr
 - `status(msg, ok=True)` — one-line pass/fail summary
 - `style` — ANSI helpers (`style.bold`, `style.red`, ...)
-- `Table`, `Tree` — table and tree renderers, both also serialise to dicts
+- `Table`, `Tree` — table and tree renderers. Both render to text; **neither has a `to_dict()`**, so returning one from a command in JSON mode serialises as its `repr()`, not a dict. Call `str(obj)` and `echo()` it if you want the text form in the envelope.
 - `Progress`, `Spinner` — determinate and indeterminate progress
 - `prompt(question, ...)`, `confirm(question, default=False)` — interactive input
 
@@ -136,18 +136,28 @@ def add(text: str = tc.option("--text")):   # required: no default supplied
 Sub-commands, tree output, and progress:
 
 ```python
-from tiny_cli import App, Tree, Progress
+import tiny_cli as tc
+from tiny_cli import App, Tree
 
 cli = App("scan")
 
 @cli.command(help="Walk a tree")
-@cli.option("--root", default=".")
-def walk(root):
+def walk(root: str = tc.option("--root", default=".")):
     """Walk and report."""
     t = Tree(root)
-    t.add("a", "b", "c")
-    cli.print(t)          # text mode: pretty tree; JSON mode: nested dict
+    t.add("a", "dir")
+    t.add("a/b.txt")
+    tc.echo(str(t))   # text mode: pretty tree; JSON mode: captured into stdout
+    return t
+
+if __name__ == "__main__":
+    cli.run()
 ```
+
+Two things this example gets right that earlier versions of this file got wrong:
+`option()` is a **default-value marker**, never a decorator (`@cli.option(...)`
+raises `AttributeError: 'App' object has no attribute 'option'`), and `App` has
+**no `print()`** — output goes through `tc.echo()`.
 
 ## Integration with the tiny-* ecosystem
 

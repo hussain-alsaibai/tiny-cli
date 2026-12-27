@@ -10,7 +10,9 @@
 
 ```bash
 # From GitHub (recommended -- not yet on PyPI)
-pip install git+https://github.com/hussain-alsaibai/tiny-cli.git
+pip install https://github.com/hussain-alsaibai/tiny-cli/releases/download/v1.3.6/tiny_cli-1.3.6-py3-none-any.whl
+# or, from source (needs git + a build step):
+# pip install git+https://github.com/hussain-alsaibai/tiny-cli.git
 ```
 
 <!-- NOTE: the name `tiny-cli` on PyPI belongs to a different project

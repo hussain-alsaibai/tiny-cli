@@ -433,7 +433,7 @@ python -m pytest -q
 | `test_v120_from_module.py` | 15 |
 | `test_version_consistency.py` | 2 |
 
-CI runs the suite on Python 3.9 through 3.12.
+CI runs the suite on Python 3.9 through 3.13.
 
 ## Ecosystem
 

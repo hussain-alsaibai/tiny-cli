@@ -21,7 +21,10 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install test dependencies
-        run: pip install pytest
+        # uv is not only the builder: test_published_surface.py builds the
+        # wheel with `uv build --wheel` and skips loudly if uv is absent.
+        # Without it that test silently skipped in CI while passing locally.
+        run: pip install pytest uv
       - name: Install tiny-cli
         run: pip install -e .
       - name: Run tests

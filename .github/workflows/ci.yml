@@ -25,13 +25,7 @@ jobs:
       - name: Install tiny-cli
         run: pip install -e .
       - name: Run tests
-        run: >
-          python -m pytest
-          test_tiny_cli.py
-          test_v120_from_module.py
-          test_completion.py
-          test_v130_json_contract.py
-          test_v131_option_dest.py
-          test_llms_drift.py
-          test_version_consistency.py
-          -v
+        # Collect by pattern, not an explicit file list: a new test file
+        # that nobody adds to this line silently never runs in CI while
+        # passing locally. (Same reasoning as tiny-skill-lint's CI.)
+        run: python -m pytest -v

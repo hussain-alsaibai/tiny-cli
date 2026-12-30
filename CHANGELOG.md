@@ -4,6 +4,32 @@ All notable changes to tiny-cli are documented here. Format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.3.7] — 2026-12-30
+
+### Fixed — `--json` help described the root parser, not the command
+
+Reported as issue #3. `greet --help --json` returned the *root* parser's help
+(`usage: demo [-h] <command> ...`) instead of `greet`'s own
+(`usage: demo greet [-h] [--shout] [name]`), so the subcommand's options were
+missing from `result.help`.
+
+The cause was structural. In JSON mode stdout belongs to the envelope, so
+`run()` redirected stdout while argparse parsed. That is right for a parse
+error, but `--help` writes its text to stdout and *then* raises
+`SystemExit(0)` — so the help text was discarded along with the redirect, and
+the handler printed the root parser's help instead. The exit code was 0
+either way, so a script reading `result.help` could not tell that the
+subcommand options were missing.
+
+The help text argparse just wrote is now captured and reused, so the JSON
+envelope describes whichever parser actually handled the request. Root
+`--help --json` still describes the root; `greet --help --json` now describes
+`greet`, and the two modes agree.
+
+`test_v134_json_subcommand_help.py` covers all three cases — the reported
+bug, text/JSON agreement, and root help staying root. Both new assertions
+fail against 1.3.6.
+
 ### Docs — the repository is not the package, and now both say so
 
 `pip install` of a built `tiny-cli` installs `tiny_cli.py` and `completion.py`.

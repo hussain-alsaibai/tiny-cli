@@ -4,13 +4,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](tiny_cli.py)
 [![CI](https://github.com/hussain-alsaibai/tiny-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/hussain-alsaibai/tiny-cli/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-1.3.6-blue)](https://github.com/hussain-alsaibai/tiny-cli)
+[![Version](https://img.shields.io/badge/version-1.3.7-blue)](https://github.com/hussain-alsaibai/tiny-cli)
 
 > Zero-dependency CLI builder for Python. Decorators, color, prompts, JSON output, tree rendering, auto-env — argparse without the bloat, built for AI agents and scripts.
 
 ```bash
 # From GitHub (recommended -- not yet on PyPI)
-pip install https://github.com/hussain-alsaibai/tiny-cli/releases/download/v1.3.6/tiny_cli-1.3.6-py3-none-any.whl
+pip install https://github.com/hussain-alsaibai/tiny-cli/releases/download/v1.3.7/tiny_cli-1.3.7-py3-none-any.whl
 # or, from source (needs git + a build step):
 # pip install git+https://github.com/hussain-alsaibai/tiny-cli.git
 ```

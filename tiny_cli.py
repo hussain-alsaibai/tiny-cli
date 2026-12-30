@@ -48,7 +48,7 @@ from typing import (
     get_type_hints,
 )
 
-__version__ = "1.3.6"
+__version__ = "1.3.7"
 
 # Exit code constants (POSIX-friendly + signal-derived)
 OK = 0
@@ -1261,6 +1261,11 @@ class App:
             return OK
 
         # Parse — wrap errors as JSON if needed
+        # Captured help text: argparse prints the help of whichever parser
+        # handled the request — the root parser for `--help`, the subcommand
+        # parser for `greet --help`. In JSON mode stdout belongs to the
+        # envelope, so that help text is captured instead of printed.
+        _help_buf = io.StringIO()
         try:
             if self.output_mode == "json":
                 # argparse writes its usage line and "error: ..." to stderr
@@ -1269,7 +1274,7 @@ class App:
                 # parse itself so a parse error cannot put "usage: ..."
                 # ahead of the JSON line, which makes `| jq` fail with a
                 # parse error while the exit code looks like the app's.
-                with contextlib.redirect_stdout(io.StringIO()):
+                with contextlib.redirect_stdout(_help_buf):
                     args = parser.parse_args(argv)
             else:
                 args = parser.parse_args(argv)
@@ -1278,14 +1283,21 @@ class App:
             code = int(e.code) if e.code is not None else 0
             if self.output_mode == "json":
                 if code == 0:
-                    # --help in JSON mode: emit a help envelope
-                    import io as _io
-                    buf = _io.StringIO()
-                    parser.print_help(buf)
+                    # --help in JSON mode: emit a help envelope.
+                    # Reuse the text argparse just wrote: it describes the
+                    # parser that actually handled the request, so
+                    # `greet --help --json` reports greet's options rather
+                    # than the root parser's command list.
+                    captured = _help_buf.getvalue()
+                    if not captured.strip():
+                        # argparse printed nothing (e.g. --version, which
+                        # writes to stdout via a different path): fall back
+                        # to the root parser's own help.
+                        captured = parser.format_help()
                     self._emit_json(
                         command=None,
                         args=None,
-                        result={"help": buf.getvalue()},
+                        result={"help": captured},
                         error=None,
                         exit_code=OK,
                     )

@@ -2,12 +2,12 @@
 
 > Zero-dependency CLI framework for Python. Decorators, sub-commands, colour, prompts, progress, tables and trees, plus a JSON envelope agents can parse. For humans and AI agents.
 
-- Version: 1.3.6
+- Version: 1.3.7
 - License: MIT
 - Repository: https://github.com/hussain-alsaibai/tiny-cli
 - Language: Python (3.9+)
 - Runtime dependencies: 0
-- Install: `pip install https://github.com/hussain-alsaibai/tiny-cli/releases/download/v1.3.6/tiny_cli-1.3.6-py3-none-any.whl`
+- Install: `pip install https://github.com/hussain-alsaibai/tiny-cli/releases/download/v1.3.7/tiny_cli-1.3.7-py3-none-any.whl`
   (or from source, needs git + a build step: `pip install git+https://github.com/hussain-alsaibai/tiny-cli.git`)
   (or copy `tiny_cli.py`). Do NOT run `pip install tiny-cli` - that PyPI
   name belongs to TinyBio LLC's genomics CLI, not this project.
@@ -182,6 +182,7 @@ raises `AttributeError: 'App' object has no attribute 'option'`), and `App` has
 
 ## Changelog
 
+- 1.3.7 — `--json` help described the root parser, not the command: `greet --help --json` returned the root's `usage: app [-h] <command> ...` instead of `greet`'s own options, because the help text argparse wrote to stdout was discarded along with the JSON-mode stdout redirect
 - 1.3.6 — no code change: the "empty cells are last" rule is now asserted in both sort directions and documented, because the 1.3.4 key-based fix reversed it under `reverse=True`
 - 1.3.5 — `sort_by(..., reverse=True)` kept empty cells last in a numeric column; 1.3.4 only held that rule ascending
 - 1.3.4 — Table refuses an over-wide row, names an unknown column instead of dropping it, and sorts a numeric column by value (`10` after `9`)
